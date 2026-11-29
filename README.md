@@ -2,7 +2,7 @@
 
 Part 2 of my blockchain journey. In [Part 1 — Learning Blockchain in 15 Days](https://github.com/Khadka1996/Learning-Blockchain) I learned the concepts, from a single hash to a full-stack dApp ([free 84-page study guide](https://github.com/Khadka1996/Learning-Blockchain/tree/main/guide)).
 
-Now I **build**: one small, complete, tested project every day for 30 days, going from very simple to complex, and finishing with one real app for Nepal.
+Now I **build**: one small, complete, tested project every day for 30 days, going from very simple to complex, and finishing with one real app for Nepal. **All 30 days are done:** see [the wrap-up](#the-30-day-wrap-up).
 
 **Dates:** Day 1 is 31 October 2026 · Day 30 is 29 November 2026 · a new project every day at 5:30 pm Nepal time
 
@@ -91,7 +91,33 @@ Simplified teaching versions; each README explains what a real protocol adds.
 |----:|---------|--------------|:------:|
 | 28 | [Capstone, part 1](day-28) | Design and contracts for a dApp for a real problem in Nepal | ✅ |
 | 29 | [Capstone, part 2](day-29) | The web app, end-to-end tests and a deploy kit | ✅ |
-| 30 | Capstone, part 3 | Self-audit, live demo on a test network, 30-day wrap-up | ⏳ |
+| 30 | [Capstone, part 3](day-30) | Self-audit, live demo on a test network, 30-day wrap-up | ✅ |
+
+## The 30-day wrap-up
+
+**Finished on 29 November 2026.** 30 days, 27 projects and one capstone app, each one tested, attacked and explained in plain words.
+
+### What I built
+
+- **Week 1 — Solidity building blocks:** [to-do list](day-01) · [time-locked piggy bank](day-02) · [voting](day-03) · [2-of-3 multisig](day-04) · [escrow](day-05) · [crowdfunding](day-06) · [recap + Sepolia deploy kit](day-07)
+- **Week 2 — tokens and NFTs:** [ERC-20 + faucet](day-08) · [vesting](day-09) · [Merkle airdrop](day-10) · [NFT collection](day-11) · [NFT marketplace with royalties](day-12) · [English and Dutch auctions](day-13) · [DAO with a timelock](day-14)
+- **Week 3 — DeFi:** [staking](day-15) · [lending + liquidations](day-16) · [swap router](day-17) · [flash loans](day-18) · [stablecoin](day-19) · [ERC-4626 vault](day-20) · [fuzz attacks + UUPS upgrade](day-21)
+- **Week 4 — full-stack dApps:** [Next.js dApp](day-22) · [event feed + indexer](day-23) · [Sign in with Ethereum](day-24) · [gasless meta-transactions](day-25) · [Layer 2 + cross-chain messages](day-26) · [monitoring + alerts](day-27)
+- **Capstone — [Pramaan (प्रमाण)](capstone):** tamper-proof academic certificates for Nepal. A board publishes 10,000 exam results in one transaction (95,802 gas); an employer or embassy scans the QR and sees Valid, Revoked, Distrusted or Not found in seconds, for free, with no personal data on-chain. [Design + contract](day-28) · [web app + deploy kit](day-29) · [self-audit + demo](day-30) ([AUDIT.md](capstone/AUDIT.md), [DEMO.md](capstone/DEMO.md)): 61 tests, 100 % branch coverage of the contract, 40 of 40 planted bugs caught, 7 findings all fixed.
+
+### 5 lessons
+
+1. **A test that can't fail proves nothing.** Planting real bugs on purpose (and, on Day 30, measuring coverage) found weak tests that "green" alone never showed.
+2. **The worst bugs live in the seams.** Most findings were not in the maths but between parts: a page trusting the QR instead of the chain (Day 29), one stuck message freezing a whole bridge (Day 26), a role allowed in through an inherited function (Day 30).
+3. **Plan for the stolen key.** Multisig (Day 4), timelocks (Day 14), a guardian that can only pause (Day 27) and compromise windows (Day 28): assume a key will leak and decide in advance what it can and cannot do.
+4. **Put fingerprints on-chain, not data.** One Merkle root holds 1,000 airdrop claims (Day 10) or 10,000 certificates (Day 28); hashes with a salt keep people's data private.
+5. **Slow for risky changes, instant for safety.** Upgrades and admin changes wait behind a timelock; an emergency brake that only makes things safer must work at once.
+
+### Next steps
+
+- Deploy Pramaan to the **Sepolia** test network from my own laptop and run the live demo ([DEMO.md, part C](capstone/DEMO.md#part-c--live-on-the-sepolia-test-network)).
+- Ask for an **independent review** of Pramaan, and build the short "v2" QR link (see [AUDIT.md §10](capstone/AUDIT.md#10-before-real-certificates-go-on-pramaan)).
+- Re-write the key tests in **Foundry** on my own machine, and turn the 30 READMEs into the promised PDF guide.
 
 ## How it runs
 

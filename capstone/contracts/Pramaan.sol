@@ -110,6 +110,13 @@ contract Pramaan is Ownable2Step {
         revert RenounceDisabled();
     }
 
+    /// @notice Start a two-step council handover. F-7: never to an institution's key or a retired key,
+    ///         so one key can never both issue certificates and report thefts.
+    function transferOwnership(address newOwner) public override onlyOwner {
+        if (issuerOfKey[newOwner] != 0 || retiredKey[newOwner]) revert KeyInUse(newOwner);
+        super.transferOwnership(newOwner);
+    }
+
     // ───────────────────────────── council ─────────────────────────────
 
     /// @notice Register an institution (e.g. "National Examinations Board") with its signing key.
@@ -302,6 +309,7 @@ contract Pramaan is Ownable2Step {
 
     function _checkNewKey(address key) internal view {
         if (key == address(0)) revert ZeroValue();
-        if (issuerOfKey[key] != 0 || retiredKey[key] || key == owner()) revert KeyInUse(key);
+        // F-7: the pending council is refused too, so the roles stay apart after a handover.
+        if (issuerOfKey[key] != 0 || retiredKey[key] || key == owner() || key == pendingOwner()) revert KeyInUse(key);
     }
 }

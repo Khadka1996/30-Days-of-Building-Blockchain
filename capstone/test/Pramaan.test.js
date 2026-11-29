@@ -345,3 +345,45 @@ describe("Pramaan — QA findings", function () {
     await p.rotateKey(NEB, other.address); // a fresh key is fine
   });
 });
+
+describe("Pramaan — Day 30 audit", function () {
+  it("F-7: a council handover can't merge the council and an institution key", async function () {
+    const { p, council, neb, other, NEB } = await loadFixture(deployFixture);
+    // Handing the council to an institution's key would let that one key both issue and report thefts.
+    await expect(p.transferOwnership(neb.address)).to.be.revertedWithCustomError(p, "KeyInUse");
+    // A retired (maybe stolen) key can't become the council either.
+    await p.rotateKey(NEB, other.address);
+    await expect(p.transferOwnership(neb.address)).to.be.revertedWithCustomError(p, "KeyInUse");
+    // While a handover is pending, the new council's key can't be registered as an institution.
+    const next = ethers.Wallet.createRandom().address;
+    await p.transferOwnership(next);
+    await expect(p.addIssuer(next, "New College")).to.be.revertedWithCustomError(p, "KeyInUse");
+    await expect(p.rotateKey(NEB, next)).to.be.revertedWithCustomError(p, "KeyInUse");
+    expect(await p.owner()).to.equal(council.address);
+  });
+
+  it("coverage gap: at the window limit, a report reaching further back stretches the last window back", async function () {
+    const { p, NEB } = await loadFixture(deployFixture);
+    for (let i = 0; i < 5; i++) {
+      await time.increase(DAY);
+      await p.reportCompromise(NEB, await time.latest(), ethers.Wallet.createRandom().address);
+    }
+    const lastSince = (await p.compromises(NEB))[4].since;
+    // A sixth report whose theft started before the last window: the merged window must reach back.
+    const since = lastSince - BigInt(2 * DAY);
+    await p.reportCompromise(NEB, since, ethers.Wallet.createRandom().address);
+    const ws = await p.compromises(NEB);
+    expect(ws.length).to.equal(5);
+    expect(ws[4].since).to.equal(since);
+  });
+
+  it("coverage gap: only the council may renounce or hand over; revoke refuses a zero serial or reason", async function () {
+    const { p, neb, other } = await loadFixture(deployFixture);
+    await expect(p.connect(other).renounceOwnership()).to.be.revertedWithCustomError(p, "OwnableUnauthorizedAccount");
+    await expect(p.connect(other).transferOwnership(other.address)).to.be.revertedWithCustomError(p, "OwnableUnauthorizedAccount");
+    const c = cert(5);
+    await p.connect(neb).issue(c.serial, c.docHash);
+    await expect(p.connect(neb).revoke(ethers.ZeroHash, 1)).to.be.revertedWithCustomError(p, "ZeroValue");
+    await expect(p.connect(neb).revoke(c.serial, 0)).to.be.revertedWithCustomError(p, "ZeroValue");
+  });
+});

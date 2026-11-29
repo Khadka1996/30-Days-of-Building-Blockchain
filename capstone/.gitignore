@@ -6,3 +6,5 @@ app/public/build/
 app/public/config.json
 deployments/localhost.json
 __pycache__/
+coverage/
+coverage.json

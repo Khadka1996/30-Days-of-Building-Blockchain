@@ -34,7 +34,7 @@ Today a check means a letter, a visit or an email to the institution, and it can
 
 **Why a blockchain and not one database?** No single office has to be trusted or kept online: a verifier in Qatar reads the same answer as one in Kathmandu, an insider can't quietly edit an old record, and every issue and revocation is timestamped and public. A shared database would need every institution and every verifier to trust and reach the one office that runs it.
 
-**Which chain?** Nepal Rastra Bank treats cryptocurrency transactions as illegal, so Pramaan has **no token and no payments**. The contract runs on any EVM chain; the intended setup is a **permissioned EVM network run by the council and institutions** (each runs a node), or an L2 where the institutions pay the gas. Verifiers only read, which costs nothing. Day 30 shows a test-network deployment for the demo.
+**Which chain?** Nepal Rastra Bank treats cryptocurrency transactions as illegal, so Pramaan has **no token and no payments**. The contract runs on any EVM chain; the intended setup is a **permissioned EVM network run by the council and institutions** (each runs a node), or an L2 where the institutions pay the gas. Verifiers only read, which costs nothing. [DEMO.md](DEMO.md) shows the test-network demo.
 
 ## 4. How it works
 
@@ -66,7 +66,7 @@ Today a check means a letter, a visit or an email to the institution, and it can
 | Fake "university" | Only the council registers institutions; the app shows the registered name |
 | One institution writing another's records | Records are keyed by (issuer id, serial); the issuer id is in the batch leaf and in `docHash` (F-1) |
 | **Stolen institution key** | The council reports a **compromise window** (`since` → the report block): records the key made in it become Distrusted, its revocations are ignored, serials it squatted can be re-issued, and the key is replaced and retired for ever. The new key starts one block later, so nothing it does falls inside the window |
-| Malicious or careless council | 2-of-3 multisig; it **can't issue or revoke** certificates; `since` can reach back at most 180 days; it can't renounce (F-3); every action is a public event |
+| Malicious or careless council | 2-of-3 multisig; it **can't issue or revoke** certificates; `since` can reach back at most 180 days; it can't renounce (F-3); it can't be handed to an institution key (F-7); every action is a public event |
 | Guessing personal data from hashes | 32-byte random salt per certificate, kept only in the QR code |
 | Merkle tricks | Double-hashed leaves (Day 10), so an inner node can't pass as a certificate |
 | Same name typed two ways (Devanagari) | Unicode NFC + space cleanup before hashing |
@@ -78,10 +78,10 @@ Known limits are listed in [`day-28/QA.md`](../day-28/QA.md).
 - [`contracts/Pramaan.sol`](contracts/Pramaan.sol): the registry (council, institutions, single and batch issue, revoke, verify, compromise windows).
 - [`lib/pramaan.js`](lib/pramaan.js): how an institution makes `serial`, `docHash` and a batch tree (ethers only).
 - [`app/`](app/): the web app (Day 29): verifier page, institution portal, QR payload and CSV reader.
-- [`test/`](test/): 58 tests: contract, lib, fuzz, app, end-to-end in Chromium.
-- [`scripts/demo.js`](scripts/demo.js): the contract story on a local chain. [`scripts/planted-bugs.py`](scripts/planted-bugs.py): 36 planted bugs the tests must catch. [`DEPLOY.md`](DEPLOY.md): the Sepolia deploy kit.
+- [`test/`](test/): 61 tests: contract, lib, fuzz, app, end-to-end in Chromium (100 % line and branch coverage of the contract).
+- [`scripts/demo.js`](scripts/demo.js): the contract story on a local chain. [`scripts/planted-bugs.py`](scripts/planted-bugs.py): 40 planted bugs the tests must catch. [`DEPLOY.md`](DEPLOY.md): the Sepolia deploy kit.
 
 ## 7. Next
 
 - **Day 29 (done):** the web app (an institution portal that publishes a CSV of results and a verifier page that scans the QR code), end-to-end browser tests and a deploy kit. The QR link carries the certificate in its `#fragment`, and the verifier shows the batch's **on-chain** owner, never the institution claimed in the QR ([day-29/QA.md](../day-29/QA.md), F-5).
-- **Day 30:** a full self-audit report (`AUDIT.md`), a live test-network demo and the 30-day wrap-up.
+- **Day 30 (done):** the self-audit report ([AUDIT.md](AUDIT.md): 7 findings over three days, all fixed; F-7 keeps the council and institution keys apart even after a council handover) and the demo walkthrough ([DEMO.md](DEMO.md)).

@@ -20,7 +20,7 @@ Fill in `SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY` (the test wallet), `ETHERSCAN_
 ## 2. Test, then deploy the contract
 
 ```bash
-npm test                         # 58 tests must pass first
+npm test                         # 61 tests must pass first
 npm run deploy:sepolia           # deploys, waits 3 blocks
 ```
 

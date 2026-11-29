@@ -4,6 +4,7 @@
   "description": "Pramaan (प्रमाण): tamper-proof academic certificate verification for Nepal — contracts, web app and deploy kit (capstone of 30 Days of Building Blockchain)",
   "scripts": {
     "compile": "hardhat compile",
+    "coverage": "hardhat coverage --testfiles \"test/Pramaan.test.js test/fuzz.test.js test/lib.test.js\"",
     "test": "hardhat test",
     "lint": "solhint \"contracts/**/*.sol\"",
     "demo": "hardhat run scripts/demo.js",
@@ -33,7 +34,8 @@
     "playwright": "^1.63.0",
     "qrcode": "1.5",
     "solc": "^0.8.24",
-    "solhint": "^5.2.0"
+    "solhint": "^5.2.0",
+    "solidity-coverage": "^0.8.14"
   },
   "dependencies": {
     "viem": "^2.58.8"

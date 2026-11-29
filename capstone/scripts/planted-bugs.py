@@ -64,6 +64,15 @@ BUGS = [
      'return keccak256(toUtf8Bytes(issuerId + values.join("") + salt));', LT),
     ("duplicate serials allowed in a batch", L,
      "if (seen.has(serial)) throw new Error(`duplicate serial in batch: ${serial}`);", "", LT),
+    # ── Day 30: audit ──
+    ("council handed to an institution key (F-7)", C,
+     "if (issuerOfKey[newOwner] != 0 || retiredKey[newOwner]) revert KeyInUse(newOwner);", "", T),
+    ("pending council may be registered as an institution (F-7)", C,
+     " || key == pendingOwner()) revert KeyInUse(key);", ") revert KeyInUse(key);", T),
+    ("merged window does not reach back (F-2 stretch)", C,
+     "if (since < last.since) last.since = since;", "", T),
+    ("revoke accepts reason 0 (looks like 'not revoked')", C,
+     "if (serial == bytes32(0) || reason == 0) revert ZeroValue();", "if (serial == bytes32(0)) revert ZeroValue();", T),
     # ── Day 29: web app ──
     ("verifier trusts the institution id in the QR (F-5)", V,
      "if (Number(batchIssuer) !== p.issuerId) {", "if (false) {", E),
