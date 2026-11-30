@@ -22,7 +22,7 @@ Now I **build**: one small, complete, tested project every day for 30 days, goin
 | **Week 4** | 22–27 | Full-stack dApps: web apps, wallet login, gasless, Layer 2 | 🔴 |
 | **Capstone** | 28–30 | One complete dApp for a real problem in Nepal | ⭐ |
 
-**30 days · 27 projects · 1 capstone app**
+**30 days · 27 projects · 1 capstone app · 1 bonus DeFi protocol**
 
 ## How every day works
 
@@ -93,6 +93,12 @@ Simplified teaching versions; each README explains what a real protocol adds.
 | 29 | [Capstone, part 2](day-29) | The web app, end-to-end tests and a deploy kit | ✅ |
 | 30 | [Capstone, part 3](day-30) | Self-audit, live demo on a test network, 30-day wrap-up | ✅ |
 
+### Bonus ⭐ — Himal Protocol
+
+| | Project | What I build | Status |
+|---:|---------|--------------|:------:|
+| + | [Himal Protocol](himal-protocol) | Week 3's DeFi parts wired into one protocol: EUSD stablecoin with stability fees and flash mints, sEUSD savings vault, EUSD/WETH pool, zero-capital flash liquidator, HGT governance with a 2-day timelock and a guardian; attacked as a whole | ✅ |
+
 ## The 30-day wrap-up
 
 **Finished on 29 November 2026.** 30 days, 27 projects and one capstone app, each one tested, attacked and explained in plain words.
@@ -118,6 +124,10 @@ Simplified teaching versions; each README explains what a real protocol adds.
 - Deploy Pramaan to the **Sepolia** test network from my own laptop and run the live demo ([DEMO.md, part C](capstone/DEMO.md#part-c--live-on-the-sepolia-test-network)).
 - Ask for an **independent review** of Pramaan, and build the short "v2" QR link (see [AUDIT.md §10](capstone/AUDIT.md#10-before-real-certificates-go-on-pramaan)).
 - Re-write the key tests in **Foundry** on my own machine, and turn the 30 READMEs into the promised PDF guide.
+
+### Bonus: Himal Protocol
+
+After the 30 days I wired Week 3's parts into **one DeFi protocol**: **[himal-protocol](himal-protocol)**. Borrowers lock WETH and mint EUSD, paying a stability fee that flows to sEUSD savers. A keeper with **0 EUSD** liquidates unsafe vaults through a flash mint and the EUSD/WETH pool. HGT holders change parameters only inside hard limits and after a 2-day timelock, and a guardian can only pause or cancel. It has 9 contracts and 51 tests. Random-action fuzzing across the whole protocol (5,890 actions, 119 liquidations, 0 invariant breaks) checks that every EUSD stays backed and savers never lose. The mutation check catches 36 of 36 planted bugs, and 9 findings were all fixed ([QA.md](himal-protocol/QA.md)).
 
 ## How it runs
 
