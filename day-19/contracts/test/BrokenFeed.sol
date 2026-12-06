@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT OR Apache-2.0
 pragma solidity 0.8.24;
 
 /// @title BrokenFeed — TEST ONLY. A feed whose every return value can be set, to test the engine's checks.

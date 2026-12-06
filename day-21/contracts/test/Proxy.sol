@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT OR Apache-2.0
 pragma solidity 0.8.24;
 
 // Makes Hardhat compile OpenZeppelin's ERC1967Proxy so the tests can deploy it directly.

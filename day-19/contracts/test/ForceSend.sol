@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT OR Apache-2.0
 pragma solidity 0.8.24;
 
 /// @title ForceSend — TEST ONLY. Pushes ETH into any address with selfdestruct, even one whose

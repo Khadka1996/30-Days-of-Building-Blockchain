@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // solhint-disable one-contract-per-file, no-empty-blocks, use-forbidden-name, avoid-low-level-calls, no-complex-fallback
 pragma solidity 0.8.24;
 

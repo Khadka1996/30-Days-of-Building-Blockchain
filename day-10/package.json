@@ -10,7 +10,7 @@
     "slither": "slither . --hardhat-ignore-compile"
   },
   "author": "Manish Khadka",
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "private": true,
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",

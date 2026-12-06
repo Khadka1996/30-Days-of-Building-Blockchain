@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this learning material, please cite it as below."
+title: "30 Days of Building Blockchain"
+abstract: "30 days, 27 tested and security-reviewed Solidity smart contract projects (tokens, NFTs, DAO, DeFi, full-stack dApps), a capstone certificate-verification dApp for Nepal and a bonus DeFi protocol. Built with Hardhat and OpenZeppelin."
+type: software
+authors:
+  - family-names: Khadka
+    given-names: Manish
+    website: "https://khadka-manish.com.np"
+repository-code: "https://github.com/Khadka1996/30-Days-of-Building-Blockchain"
+license: "MIT OR Apache-2.0"
+date-released: "2026-11-29"
+keywords:
+  - solidity
+  - smart-contracts
+  - blockchain
+  - ethereum
+  - defi
+  - hardhat
+  - openzeppelin
+  - learn-blockchain

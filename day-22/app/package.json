@@ -10,7 +10,7 @@
     "test:e2e": "playwright test"
   },
   "author": "Manish Khadka",
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "dependencies": {
     "@tanstack/react-query": "^5.108.2",
     "next": "^16.4.6",

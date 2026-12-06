@@ -15,7 +15,7 @@
     "test:e2e": "npm --prefix app run test:e2e"
   },
   "author": "Manish Khadka",
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
     "@nomicfoundation/hardhat-ethers": "^3.1.3",

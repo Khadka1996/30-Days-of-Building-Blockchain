@@ -1,5 +1,13 @@
 # 30 Days of Building Blockchain
 
+> **Learn Solidity and smart contract development by building.** 30 days, 27 small, tested and security-reviewed projects (ERC-20 tokens, NFTs, DAO, staking, lending, AMM swap, flash loans, stablecoin, ERC-4626 vault, Next.js dApps) plus a capstone certificate-verification dApp for Nepal and a bonus DeFi protocol. Built with Hardhat and OpenZeppelin. Free, open source, beginner to advanced.
+
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+![Solidity](https://img.shields.io/badge/Solidity-smart%20contracts-363636?logo=solidity)
+![Hardhat](https://img.shields.io/badge/Hardhat-tested-f7df1e)
+![Progress](https://img.shields.io/badge/30%20of%2030%20days-complete-success)
+![Stars](https://img.shields.io/github/stars/Khadka1996/30-Days-of-Building-Blockchain?style=social)
+
 Part 2 of my blockchain journey. In [Part 1 — Learning Blockchain in 15 Days](https://github.com/Khadka1996/Learning-Blockchain) I learned the concepts, from a single hash to a full-stack dApp ([free 84-page study guide](https://github.com/Khadka1996/Learning-Blockchain/tree/main/guide)).
 
 Now I **build**: one small, complete, tested project every day for 30 days, going from very simple to complex, and finishing with one real app for Nepal. **All 30 days are done:** see [the wrap-up](#the-30-day-wrap-up).
@@ -8,7 +16,7 @@ Now I **build**: one small, complete, tested project every day for 30 days, goin
 
 **Author:** [Manish Khadka](https://khadka-manish.com.np) · [LinkedIn](https://www.linkedin.com/in/manishkhadka1996) · [GitHub](https://github.com/Khadka1996)
 
-![30 Days of Building Blockchain — roadmap](roadmap/roadmap.png)
+![Roadmap of 30 Days of Building Blockchain: Solidity basics, tokens and NFTs, DeFi, full-stack dApps and a capstone](roadmap/roadmap.png)
 
 ---
 
@@ -158,3 +166,25 @@ Solidity · Hardhat · OpenZeppelin · ethers.js · fast-check · Next.js · wag
 ## Follow along
 
 A new project every day on [LinkedIn](https://www.linkedin.com/in/manishkhadka1996).
+
+## FAQ
+
+**Is this good for a beginner learning Solidity?** Yes. Day 1 is a to-do list contract; every day adds one idea, and each folder explains the code in plain words.
+
+**Which tools does it use?** Hardhat for tests and deployment, OpenZeppelin Contracts, ethers.js, fast-check for fuzzing, Next.js with wagmi and viem for the dApps, and the Sepolia test network (no real money).
+
+**Is the code production-ready?** No. These are teaching projects. Each `QA.md` lists the bugs found and fixed, but nothing here is audited. Do not deploy it with real funds without an independent review.
+
+**What is the capstone?** [Pramaan](capstone), a tamper-proof academic certificate verifier for Nepal.
+
+**Where do I start?** [Day 1](day-01), or read the [ROADMAP](ROADMAP.md) first. Part 1 is [Learning Blockchain in 15 Days](https://github.com/Khadka1996/Learning-Blockchain).
+
+## License
+
+Dual-licensed under either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option. Contributions are accepted under the same terms. Third-party code (OpenZeppelin Contracts) keeps its own MIT license.
+
+## Cite this project
+
+See [CITATION.cff](CITATION.cff). If this helped you, a ⭐ star on the repo helps other learners find it.
+
+<!-- keywords: solidity tutorial, smart contract projects, learn blockchain development, hardhat, openzeppelin, ethereum dapp, defi, erc20, erc721, erc4626, dao, flash loan, stablecoin, nepal -->

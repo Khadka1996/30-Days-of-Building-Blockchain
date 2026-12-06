@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // Test-only attacker helpers: several small contracts and low-level calls on purpose.
 // solhint-disable one-contract-per-file, no-complex-fallback, avoid-low-level-calls
 pragma solidity 0.8.24;

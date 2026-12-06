@@ -15,7 +15,7 @@
     "fuzz": "FUZZ_RUNS=400 hardhat test test/Fuzz.test.js"
   },
   "author": "Manish Khadka",
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
     "@nomicfoundation/hardhat-ethers": "^3.1.3",
